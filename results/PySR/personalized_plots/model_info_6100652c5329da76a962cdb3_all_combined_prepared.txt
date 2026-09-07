@@ -1,6 +1,6 @@
 PROVENANCE
-generated_utc: 2026-08-22T16:00:47+00:00
-pysr_version: 2.0.0b2
+generated_utc: 2026-09-03T16:04:54+00:00
+pysr_version: 2.2.0
 random_state: 0
 deterministic: True
 parallelism: serial

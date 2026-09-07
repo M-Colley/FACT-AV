@@ -1,6 +1,6 @@
 PROVENANCE
-generated_utc: 2026-08-23T05:47:45+00:00
-pysr_version: 2.0.0b2
+generated_utc: 2026-09-04T06:22:27+00:00
+pysr_version: 2.2.0
 random_state: 0
 deterministic: True
 parallelism: serial
@@ -8,10 +8,10 @@ niterations: 500
 maxsize: 10
 reproducible: yes
 SYMPY
-cos(tan(x0*19.625868))**27 + 2.9257784
+cos(17.690567/sin(x0))**8 + 2.8408165
 
 LATEX
-\cos^{27}{\left(\tan{\left(x_{0} \cdot 19.6 \right)} \right)} + 2.93
+\cos^{8}{\left(\frac{17.7}{\sin{\left(x_{0} \right)}} \right)} + 2.84
 
 LATEX TABLE
 \usepackage{breqn}
@@ -26,13 +26,13 @@ LATEX TABLE
 Equation & Complexity & Loss & Score \\
 \midrule
 $y = 3.03$ & $1$ & $0.180$ & $0.0$ \\
-$y = \frac{13.1}{\log{\left(x_{0} \right)}}$ & $4$ & $0.179$ & $0.00155$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\tan{\left(x_{0} \right)} \right)} + 2.58 \end{dmath*} \end{minipage} & $5$ & $0.164$ & $0.0865$ \\
-$y = \cos^{2}{\left(x_{0} \cdot 9.99 \right)} + 2.49$ & $6$ & $0.104$ & $0.460$ \\
-$y = \cos^{8}{\left(x_{0} \cdot 9.45 \right)} + 2.80$ & $7$ & $0.0729$ & $0.351$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{9}{\left(x_{0} \left(-13.8\right) \right)} + 2.92 \end{dmath*} \end{minipage} & $8$ & $0.0507$ & $0.363$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{9}{\left(\tan{\left(x_{0} \cdot 11.8 \right)} \right)} + 2.89 \end{dmath*} \end{minipage} & $9$ & $0.0463$ & $0.0904$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{27}{\left(\tan{\left(x_{0} \cdot 19.6 \right)} \right)} + 2.93 \end{dmath*} \end{minipage} & $10$ & $0.0194$ & $0.873$ \\
+$y = 3.01 + \frac{1}{x_{0}}$ & $4$ & $0.180$ & $0.000133$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\tan{\left(x_{0} \right)} \right)} + 2.58 \end{dmath*} \end{minipage} & $5$ & $0.164$ & $0.0908$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\frac{x_{0}}{0.0299} \right)} + 2.72 \end{dmath*} \end{minipage} & $6$ & $0.101$ & $0.481$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\frac{17.7}{\sin{\left(x_{0} \right)}} \right)} + 2.54 \end{dmath*} \end{minipage} & $7$ & $0.0809$ & $0.227$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{8}{\left(\frac{17.7}{\sin{\left(x_{0} \right)}} \right)} + 2.84 \end{dmath*} \end{minipage} & $8$ & $0.0620$ & $0.266$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\cos^{8}{\left(\frac{17.7}{\sin{\left(x_{0} \right)}} \right)} \right)} + 2.80 \end{dmath*} \end{minipage} & $9$ & $0.0563$ & $0.0960$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\cos^{6}{\left(\sin{\left(\frac{17.7}{\sin{\left(x_{0} \right)}} \right)} \right)} \right)} + 2.70 \end{dmath*} \end{minipage} & $10$ & $0.0529$ & $0.0620$ \\
 \bottomrule
 \end{tabular}
 \end{center}

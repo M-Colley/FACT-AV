@@ -1,6 +1,6 @@
 PROVENANCE
-generated_utc: 2026-08-23T09:23:41+00:00
-pysr_version: 2.0.0b2
+generated_utc: 2026-09-04T12:52:53+00:00
+pysr_version: 2.2.0
 random_state: 0
 deterministic: True
 parallelism: serial
@@ -8,10 +8,10 @@ niterations: 500
 maxsize: 10
 reproducible: yes
 SYMPY
-sin(tan(x0 - 19384576.0) - 66270336.0) + 4.7592444
+tan(tan(tan(x0) + 17829450.0) + 18777444.0) + 4.799759
 
 LATEX
-\sin{\left(\tan{\left(x_{0} - 1.94 \cdot 10^{7} \right)} - 6.63 \cdot 10^{7} \right)} + 4.76
+\tan{\left(\tan{\left(\tan{\left(x_{0} \right)} + 1.78 \cdot 10^{7} \right)} + 1.88 \cdot 10^{7} \right)} + 4.80
 
 LATEX TABLE
 \usepackage{breqn}
@@ -28,11 +28,11 @@ Equation & Complexity & Loss & Score \\
 $y = 4.64$ & $1$ & $0.777$ & $0.0$ \\
 $y = x_{0}^{0.352}$ & $3$ & $0.751$ & $0.0167$ \\
 $y = \cos^{2}{\left(x_{0} \right)} + 4.14$ & $4$ & $0.585$ & $0.250$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \sin{\left(\tan{\left(x_{0} \right)} \right)} + 4.57 \end{dmath*} \end{minipage} & $5$ & $0.576$ & $0.0159$ \\
-$y = \sin{\left(x_{0} \cdot 36.1 \right)} + 4.18$ & $6$ & $0.240$ & $0.875$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \sin{\left(\tan{\left(x_{0} \right)} - 4.32 \cdot 10^{7} \right)} + 4.09 \end{dmath*} \end{minipage} & $7$ & $0.205$ & $0.159$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos{\left(\tan^{3}{\left(\tan{\left(\tan{\left(x_{0} \right)} \right)} \right)} \right)} + 4.00 \end{dmath*} \end{minipage} & $8$ & $0.130$ & $0.455$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \sin{\left(\tan{\left(x_{0} - 1.94 \cdot 10^{7} \right)} - 6.63 \cdot 10^{7} \right)} + 4.76 \end{dmath*} \end{minipage} & $9$ & $0.0400$ & $1.18$ \\
+$y = 5.00 - \sin^{4}{\left(x_{0} \right)}$ & $5$ & $0.546$ & $0.0682$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos{\left(\frac{1.82 \cdot 10^{7}}{x_{0}} \right)} + 4.11 \end{dmath*} \end{minipage} & $6$ & $0.158$ & $1.24$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = 4.98 - \frac{0.0864}{\tan{\left(x_{0}^{1.87} \right)}} \end{dmath*} \end{minipage} & $8$ & $0.0229$ & $0.965$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = 4.98 - \frac{0.0864}{\tan{\left(\tan{\left(x_{0}^{1.87} \right)} \right)}} \end{dmath*} \end{minipage} & $9$ & $0.0202$ & $0.123$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\tan{\left(\tan{\left(x_{0} \right)} + 1.78 \cdot 10^{7} \right)} + 1.88 \cdot 10^{7} \right)} + 4.80 \end{dmath*} \end{minipage} & $10$ & $4.32 \cdot 10^{-5}$ & $6.15$ \\
 \bottomrule
 \end{tabular}
 \end{center}

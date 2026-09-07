@@ -1,6 +1,6 @@
 PROVENANCE
-generated_utc: 2026-08-21T18:03:43+00:00
-pysr_version: 2.0.0b2
+generated_utc: 2026-09-03T06:30:57+00:00
+pysr_version: 2.2.0
 random_state: 0
 deterministic: True
 parallelism: serial
@@ -8,10 +8,10 @@ niterations: 500
 maxsize: 10
 reproducible: yes
 SYMPY
-4.0922093 - cos((x0 + 0.67857426)**4)**2
+sin(x0 + Abs(tan(x0))) - 1*(-3.4082592)
 
 LATEX
-4.09 - \cos^{2}{\left(\left(x_{0} + 0.679\right)^{4} \right)}
+\sin{\left(x_{0} + \left|{\tan{\left(x_{0} \right)}}\right| \right)} - -3.41
 
 LATEX TABLE
 \usepackage{breqn}
@@ -28,10 +28,11 @@ Equation & Complexity & Loss & Score \\
 $y = 3.50$ & $1$ & $0.350$ & $0.0$ \\
 $y = \frac{30.6}{\sqrt{x_{0}}}$ & $4$ & $0.334$ & $0.0156$ \\
 $y = 3.97 - \cos^{2}{\left(x_{0}^{4} \right)}$ & $5$ & $0.309$ & $0.0789$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\frac{x_{0}}{0.0974} \right)} + 3.05 \end{dmath*} \end{minipage} & $6$ & $0.184$ & $0.515$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = 4.09 - \cos^{2}{\left(\left(x_{0} + 0.679\right)^{4} \right)} \end{dmath*} \end{minipage} & $7$ & $0.155$ & $0.172$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = 4.25 - \tan{\left(\cos^{2}{\left(\left(x_{0} + 0.679\right)^{4} \right)} \right)} \end{dmath*} \end{minipage} & $8$ & $0.132$ & $0.163$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = 4.47 - \frac{\cos^{2}{\left(\left(x_{0} + 0.679\right)^{4} \right)}}{0.607} \end{dmath*} \end{minipage} & $9$ & $0.118$ & $0.115$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\frac{x_{0}}{-0.0974} \right)} + 3.05 \end{dmath*} \end{minipage} & $6$ & $0.184$ & $0.516$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = 4.18 - \cos^{2}{\left(\left(x_{0} - -0.470\right)^{2} \right)} \end{dmath*} \end{minipage} & $7$ & $0.183$ & $0.00880$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \sin{\left(x_{0} + \left|{\tan{\left(x_{0} \right)}}\right| \right)} - -3.41 \end{dmath*} \end{minipage} & $8$ & $0.142$ & $0.252$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \sin^{3}{\left(x_{0} + \left|{\tan{\left(x_{0} \right)}}\right| \right)} - -3.46 \end{dmath*} \end{minipage} & $9$ & $0.115$ & $0.209$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\sin^{3}{\left(x_{0} + \left|{\tan{\left(x_{0} \right)}}\right| \right)} \right)} - -3.45 \end{dmath*} \end{minipage} & $10$ & $0.109$ & $0.0517$ \\
 \bottomrule
 \end{tabular}
 \end{center}

@@ -1,6 +1,6 @@
 PROVENANCE
-generated_utc: 2026-08-23T13:27:36+00:00
-pysr_version: 2.0.0b2
+generated_utc: 2026-09-04T16:09:56+00:00
+pysr_version: 2.2.0
 random_state: 0
 deterministic: True
 parallelism: serial
@@ -8,10 +8,10 @@ niterations: 500
 maxsize: 10
 reproducible: yes
 SYMPY
-332.05695/(x0 - tan(8.4899990860507*x0**2))
+(cos(cos(x0*3.608408)**8)**2)**0.5681797 + 3.5005481
 
 LATEX
-\frac{332.}{x_{0} - \tan{\left(8.49 x_{0}^{2} \right)}}
+\left(\cos^{2}{\left(\cos^{8}{\left(x_{0} \cdot 3.61 \right)} \right)}\right)^{0.568} + 3.50
 
 LATEX TABLE
 \usepackage{breqn}
@@ -26,13 +26,12 @@ LATEX TABLE
 Equation & Complexity & Loss & Score \\
 \midrule
 $y = 4.30$ & $1$ & $0.0600$ & $0.0$ \\
-$y = \frac{328.}{x_{0}}$ & $3$ & $0.0362$ & $0.252$ \\
-$y = \cos^{2}{\left(x_{0} \right)} + 4.11$ & $4$ & $0.0311$ & $0.153$ \\
-$y = 6.94 - x_{0} \cdot 0.0343$ & $5$ & $0.0170$ & $0.602$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\log{\left(x_{0} \right)}^{4} \right)} + 4.08 \end{dmath*} \end{minipage} & $6$ & $0.00967$ & $0.566$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\cos^{2}{\left(\log{\left(x_{0} \right)}^{4} \right)} \right)} + 4.08 \end{dmath*} \end{minipage} & $7$ & $0.00889$ & $0.0840$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \frac{338.}{x_{0} - \tan{\left(x_{0} \left(-6.37\right) \right)}} \end{dmath*} \end{minipage} & $8$ & $0.000888$ & $2.30$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \frac{332.}{x_{0} - \tan{\left(8.49 x_{0}^{2} \right)}} \end{dmath*} \end{minipage} & $9$ & $0.000542$ & $0.494$ \\
+$y = \cos^{2}{\left(x_{0} \right)} + 4.11$ & $4$ & $0.0311$ & $0.219$ \\
+$y = 6.94 + x_{0} \left(-0.0343\right)$ & $5$ & $0.0170$ & $0.602$ \\
+$y = \cos^{2}{\left(x_{0} \cdot 2.30 \right)} + 3.51$ & $6$ & $0.00137$ & $2.52$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\cos^{2}{\left(x_{0} \cdot 9.41 \right)} \right)} + 3.51 \end{dmath*} \end{minipage} & $7$ & $4.34 \cdot 10^{-5}$ & $3.45$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \left(\cos^{2}{\left(\cos^{2}{\left(x_{0} \cdot 3.61 \right)} \right)}\right)^{0.568} + 3.50 \end{dmath*} \end{minipage} & $9$ & $1.31 \cdot 10^{-6}$ & $1.75$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \left(\cos^{2}{\left(\cos^{8}{\left(x_{0} \cdot 3.61 \right)} \right)}\right)^{0.568} + 3.50 \end{dmath*} \end{minipage} & $10$ & $2.03 \cdot 10^{-7}$ & $1.86$ \\
 \bottomrule
 \end{tabular}
 \end{center}

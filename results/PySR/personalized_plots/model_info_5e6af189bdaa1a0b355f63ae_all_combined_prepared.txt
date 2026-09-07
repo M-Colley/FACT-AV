@@ -1,6 +1,6 @@
 PROVENANCE
-generated_utc: 2026-08-22T21:30:13+00:00
-pysr_version: 2.0.0b2
+generated_utc: 2026-09-03T21:32:46+00:00
+pysr_version: 2.2.0
 random_state: 0
 deterministic: True
 parallelism: serial
@@ -8,10 +8,10 @@ niterations: 500
 maxsize: 10
 reproducible: yes
 SYMPY
-exp(tan(cos(tan(x0/2.3559947)/x0)**2))
+sin(1/Abs(sin(x0**3))) + 3.9957173
 
 LATEX
-e^{\tan{\left(\cos^{2}{\left(\frac{\tan{\left(\frac{x_{0}}{2.36} \right)}}{x_{0}} \right)} \right)}}
+\sin{\left(\frac{1}{\left|{\sin{\left(x_{0}^{3} \right)}}\right|} \right)} + 4.00
 
 LATEX TABLE
 \usepackage{breqn}
@@ -26,12 +26,13 @@ LATEX TABLE
 Equation & Complexity & Loss & Score \\
 \midrule
 $y = 4.63$ & $1$ & $0.622$ & $0.0$ \\
-$y = 4.61 + \frac{1}{x_{0}}$ & $4$ & $0.622$ & $6.09 \cdot 10^{-6}$ \\
+$y = 4.61 + \frac{1}{x_{0}}$ & $4$ & $0.622$ & $6.07 \cdot 10^{-6}$ \\
 $y = \cos^{3}{\left(x_{0} \right)} + 4.60$ & $5$ & $0.552$ & $0.118$ \\
-$y = \cos{\left(x_{0} \cdot 50.4 \right)} + 4.12$ & $6$ & $0.330$ & $0.515$ \\
-$y = \cos^{3}{\left(x_{0} \cdot 194. \right)} + 4.57$ & $7$ & $0.309$ & $0.0653$ \\
-$y = \cos^{9}{\left(x_{0} \cdot 13.9 \right)} + 4.56$ & $8$ & $0.291$ & $0.0601$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = e^{\tan{\left(\cos^{2}{\left(\frac{\tan{\left(\frac{x_{0}}{2.36} \right)}}{x_{0}} \right)} \right)}} \end{dmath*} \end{minipage} & $9$ & $0.106$ & $1.01$ \\
+$y = \cos^{2}{\left(x_{0} \cdot 74.7 \right)} + 4.06$ & $6$ & $0.361$ & $0.425$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos{\left(\tan{\left(x_{0} \cdot 2.71 \right)} \right)} + 4.25 \end{dmath*} \end{minipage} & $7$ & $0.194$ & $0.619$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \sin{\left(\frac{1}{\left|{\sin{\left(x_{0}^{3} \right)}}\right|} \right)} + 4.00 \end{dmath*} \end{minipage} & $8$ & $0.127$ & $0.430$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\sin{\left(\frac{1}{\left|{\sin{\left(x_{0}^{3} \right)}}\right|} \right)} \right)} + 3.76 \end{dmath*} \end{minipage} & $9$ & $0.114$ & $0.104$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\sin{\left(\frac{1}{\left|{\tan{\left(\sin{\left(x_{0}^{3} \right)} \right)}}\right|} \right)} \right)} + 3.92 \end{dmath*} \end{minipage} & $10$ & $0.104$ & $0.0925$ \\
 \bottomrule
 \end{tabular}
 \end{center}

@@ -1,6 +1,6 @@
 PROVENANCE
-generated_utc: 2026-08-23T02:57:32+00:00
-pysr_version: 2.0.0b2
+generated_utc: 2026-09-04T02:09:37+00:00
+pysr_version: 2.2.0
 random_state: 0
 deterministic: True
 parallelism: serial
@@ -8,10 +8,10 @@ niterations: 500
 maxsize: 10
 reproducible: yes
 SYMPY
-cos(0.000115271704537328/cos(x0/(-0.10846216))**8)**2 + 4.0004616
+Abs(sin(cos(x0*9.852981)**(-2))) + 4.0273533
 
 LATEX
-\cos^{2}{\left(\frac{0.000115}{\cos^{8}{\left(\frac{x_{0}}{-0.108} \right)}} \right)} + 4.00
+\left|{\sin{\left(\frac{1}{\cos^{2}{\left(x_{0} \cdot 9.85 \right)}} \right)}}\right| + 4.03
 
 LATEX TABLE
 \usepackage{breqn}
@@ -26,13 +26,13 @@ LATEX TABLE
 Equation & Complexity & Loss & Score \\
 \midrule
 $y = 4.80$ & $1$ & $0.160$ & $0.0$ \\
-$y = \frac{20.8}{\log{\left(x_{0} \right)}}$ & $4$ & $0.159$ & $0.00211$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \log{\left(\tan{\left(x_{0} \right)} + 120. \right)} \end{dmath*} \end{minipage} & $5$ & $0.155$ & $0.0260$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\frac{x_{0}}{-0.0100} \right)} - -4.16 \end{dmath*} \end{minipage} & $6$ & $0.0766$ & $0.704$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \left|{\cos{\left(\frac{x_{0}}{0.0100} \right)}}\right| + 4.05 \end{dmath*} \end{minipage} & $7$ & $0.0614$ & $0.220$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\sin^{4}{\left(\frac{x_{0}}{0.108} \right)} \right)} + 4.00 \end{dmath*} \end{minipage} & $8$ & $0.0507$ & $0.191$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\frac{0.0629}{\cos^{2}{\left(\frac{x_{0}}{-0.108} \right)}} \right)} + 4.00 \end{dmath*} \end{minipage} & $9$ & $0.00817$ & $1.83$ \\
-\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\frac{0.000115}{\cos^{8}{\left(\frac{x_{0}}{-0.108} \right)}} \right)} + 4.00 \end{dmath*} \end{minipage} & $10$ & $0.000563$ & $2.67$ \\
+$y = 4.79 + \frac{1}{x_{0}}$ & $4$ & $0.160$ & $0.000191$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\log{\left(x_{0} \right)} \right)} + 4.66 \end{dmath*} \end{minipage} & $5$ & $0.157$ & $0.0168$ \\
+$y = \cos^{2}{\left(x_{0} \cdot 9.81 \right)} + 4.16$ & $6$ & $0.0832$ & $0.636$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{2}{\left(\tan{\left(x_{0} \cdot 15.4 \right)} \right)} + 4.16 \end{dmath*} \end{minipage} & $7$ & $0.0420$ & $0.685$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \sin{\left(\frac{1}{\cos^{2}{\left(x_{0} \cdot 15.4 \right)}} \right)} + 4.09 \end{dmath*} \end{minipage} & $8$ & $0.0252$ & $0.512$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \left|{\sin{\left(\frac{1}{\cos^{2}{\left(x_{0} \cdot 9.85 \right)}} \right)}}\right| + 4.03 \end{dmath*} \end{minipage} & $9$ & $0.0156$ & $0.480$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \sin^{2}{\left(\frac{1}{\sin{\left(\cos^{2}{\left(9.85 x_{0} \right)} \right)}} \right)} + 4.06 \end{dmath*} \end{minipage} & $10$ & $0.0111$ & $0.337$ \\
 \bottomrule
 \end{tabular}
 \end{center}
