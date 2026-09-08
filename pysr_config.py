@@ -7,9 +7,10 @@ Replaces the four copy-pasted ``create_model()`` / ``write_model_info()`` bodies
 
 Pinned version
 --------------
-``requirements.txt`` pins **pysr 2.0.0b2** (SymbolicRegression.jl 2.0.0-beta.8).
-Every keyword used here is accepted by 1.5.10, 2.0.0-alpha.11 and 2.0.0b2 alike;
-``tests/test_pysr_api_compat.py`` asserts that on every CI run so a beta bump
+``requirements.lock`` pins **pysr 2.2.0**, which is what the committed equations
+under ``results/PySR/`` were produced with. Every keyword used here is accepted
+by 1.5.10, 2.0.0-alpha.11, 2.0.0b2 and 2.2.0 alike;
+``tests/test_pysr_api_compat.py`` asserts that on every CI run so a version bump
 fails in seconds rather than three hours into a fit.
 
 Three deliberate choices versus the original inline configs

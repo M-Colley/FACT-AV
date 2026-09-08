@@ -1,11 +1,13 @@
 """Guard tests for the PySR API surface this repository depends on.
 
-Purpose: when PySR 2.0 lands and you run ``pip install -U pysr``, these tests fail
-immediately and specifically instead of the change surfacing three hours into a
-fitting run. They inspect signatures and defaults only -- no search is executed,
-so the module runs in well under a second once Julia has been imported.
+Purpose: when you run ``pip install -U pysr``, these tests fail immediately and
+specifically instead of the change surfacing three hours into a fitting run. They
+inspect signatures and defaults only -- no search is executed, so the module runs
+in well under a second once Julia has been imported.
 
-Verified against pysr 1.5.10, 2.0.0-alpha.11 and 2.0.0b2 (the pinned version).
+Written against the diff of pysr 1.5.10, 2.0.0-alpha.11 and 2.0.0b2; the
+``pysr-api`` CI job re-runs them against whatever ``requirements.txt`` resolves
+to, currently the pinned 2.2.0.
 
 Findings from the diff of those versions, for context:
   * No constructor parameter this repo passes was ever removed (94 -> 100 params

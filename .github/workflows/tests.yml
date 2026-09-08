@@ -64,8 +64,8 @@ jobs:
       - name: Run tests (excluding the PySR/Julia guard tests)
         run: pytest --ignore=tests/test_pysr_api_compat.py --cov --cov-report=term-missing
 
-  # PySR is pinned to a 2.0.0 beta, so the API-guard tests are the ones most
-  # likely to catch a breaking change. They run on one Python version only:
+  # PySR moves fast across minor versions, so the API-guard tests are the ones
+  # most likely to catch a breaking change. They run on one Python version only:
   # they inspect signatures, which do not vary across interpreters.
   pysr-api:
     runs-on: ubuntu-latest

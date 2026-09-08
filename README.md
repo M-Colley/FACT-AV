@@ -274,14 +274,12 @@ reproducible: yes
 Running without `--deterministic` logs a warning saying the output will not be
 reproducible.
 
-> ⚠️ **The equation files currently committed under `results/PySR/` predate this
-> change.** They were produced by the earlier unseeded, threaded search under
-> pysr 1.5.10, carry no `PROVENANCE` header, and **cannot be regenerated**. To put
-> the symbolic-regression results on the same footing as the rest of the
-> repository they need one deterministic re-run
-> (`python run_all.py pysr --seed 0 --deterministic`), which takes hours because
-> `--deterministic` forces serial search. Until then, treat those equations as
-> illustrative rather than reproducible.
+The equation files committed under `results/PySR/` are the output of that
+deterministic re-run under pysr 2.2.0 (`python run_all.py pysr --seed 0
+--deterministic`), so each one carries a `PROVENANCE` header reading
+`deterministic: True` / `parallelism: serial` / `reproducible: yes` and can be
+regenerated with the same command. Expect hours of runtime: `--deterministic`
+forces serial search.
 
 **3. The MLP is fully seeded.** `--seed` fixes weight initialisation, dropout
 masks and DataLoader shuffle order; `--split-seed` fixes the participant split.
@@ -799,7 +797,7 @@ python main_pysr_trust_calibration.py --seed 0 --deterministic
 
 `--deterministic` forces `parallelism="serial"`, which is considerably slower — use it for a final run, not for exploration. Running without it logs a warning, and `write_model_info` stamps a `PROVENANCE` header into every `model_info_*.txt` recording the PySR version, seed, parallelism and whether the equation is reproducible at all.
 
-**PySR 2.0.** This repo pins **`pysr==2.0.0b2`** (SymbolicRegression.jl 2.0.0-beta.8). Every keyword in `pysr_config.py` is accepted by 1.5.10, 2.0.0-alpha.11 and 2.0.0b2 alike. Two defaults moved across the major version:
+**PySR 2.x.** This repo pins **`pysr==2.2.0`** in `requirements.lock`, and the committed equations were produced with it. Every keyword in `pysr_config.py` is accepted by 1.5.10, 2.0.0-alpha.11, 2.0.0b2 and 2.2.0 alike. Two defaults moved across the 1.x → 2.x boundary:
 
 | Parameter | 1.5.10 | 2.0.x |
 |---|---|---|
@@ -816,7 +814,7 @@ operators — went from `binary_operators=`/`unary_operators=` lists (1.5.10) to
 `operators={arity: [...]}` dict with an `expression_spec=` argument (2.0.0a11) to
 the same dict with a plain `supports_sympy: bool` (2.0.0b2). The guard test
 dispatches on the actual parameter names rather than a version string, so the
-next beta either passes or fails with the observed signature in the message.
+next release either passes or fails with the observed signature in the message.
 
 ### Shared PySR helpers
 
@@ -998,7 +996,7 @@ trained, or simply retrain (it now takes under a minute).
 
 ### TabPFN quantile prediction fails on CUDA
 
-Fixed in the pinned `tabpfn>=8.4.0`. `ML-approaches.py` used to unconditionally
+Fixed in tabpfn 8.4.0, below the pinned `tabpfn>=8.5.0`. `ML-approaches.py` used to unconditionally
 reload the fitted model onto the CPU to work around a device-mismatch
 `RuntimeError`; it now tries the GPU first and only falls back to the CPU reload
 if that error actually occurs, with a warning suggesting an upgrade.
@@ -1122,7 +1120,7 @@ random-intercept model captures directly.
 | Classical ML | `scikit-learn` |
 | Gradient boosting | `xgboost`, `lightgbm`, `catboost` |
 | Foundational model | `tabpfn` |
-| Symbolic regression | `pysr` (pinned to `2.0.0b2`) |
+| Symbolic regression | `pysr` (pinned to `2.2.0`) |
 | Mixed-effects models | `statsmodels`, `scipy` |
 | Explainability | `shap`, `dice-ml` |
 | Deep learning | `torch`, `torchmetrics`, `tqdm` |
