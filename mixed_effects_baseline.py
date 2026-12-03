@@ -94,12 +94,26 @@ INTRODUCTION_NORMALIZER = {
 
 def load_data(config: MixedEffectsConfig) -> pd.DataFrame:
     df = pd.read_excel(config.data_path, sheet_name=config.sheet_name)
-    needed = ["mIoU", "INTRODUCTION", "SCENARIO", "trust", "ProlificID"]
+    group_col = "HumanID" if "HumanID" in df.columns else "ProlificID"
+    needed = ["mIoU", "INTRODUCTION", "SCENARIO", "trust", group_col]
     df = df.dropna(subset=needed).copy()
     df["INTRODUCTION"] = df["INTRODUCTION"].astype(str).str.lower().map(INTRODUCTION_NORMALIZER)
-    df["SCENARIO"] = df["SCENARIO"].astype(str)
+    df["SCENARIO"] = (
+        df["SCENARIO"]
+        .astype(str)
+        .replace(
+            {
+                "Highway": "3Spurig",
+                "City": "NeueMitte",
+                "Walking Zone": "Spielstrasse",
+                "Cross-country": "Ueberland",
+                "Cross-Country": "Ueberland",
+            }
+        )
+    )
     df["trust"] = pd.to_numeric(df["trust"], errors="raise")
     df["mIoU"] = pd.to_numeric(df["mIoU"], errors="raise")
+    df["ProlificID"] = df[group_col].astype(str)
 
     # Center mIoU so the intercept reflects "average mIoU" trust, and interactions
     # are interpretable as deviations from the grand mean.

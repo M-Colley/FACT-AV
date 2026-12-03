@@ -189,15 +189,36 @@ class TrustDataset(Dataset):
         self.split_seed = int(split_seed)
 
         df = pd.read_excel(file_path, sheet_name="Sheet1")
-        df = df.dropna().reset_index(drop=True)
+        required = NUMERIC_FEATURES + [
+            "SCENARIO",
+            "INTRODUCTION",
+            "Gender",
+            "Education",
+            "Job",
+            "DrivingFrequency",
+            "Distance",
+            "trust",
+            "ProlificID",
+        ]
+        df = df.dropna(subset=required).reset_index(drop=True)
+        df["SCENARIO"] = df["SCENARIO"].replace(
+            {
+                "Highway": "3Spurig",
+                "City": "NeueMitte",
+                "Walking Zone": "Spielstrasse",
+                "Cross-country": "Ueberland",
+                "Cross-Country": "Ueberland",
+            }
+        )
 
         self.class_values = resolve_trust_class_values(df["trust"], trust_label_mode)
         self.num_classes = len(self.class_values)
 
-        # Participant-grouped split: the study is within-subjects (each
-        # ProlificID rated trust many times), so a plain row shuffle leaks the
-        # same participant across train/valid/test and inflates test metrics.
-        participant_ids = df["ProlificID"].to_numpy()
+        # Participant-grouped split: group by HumanID when present (so the 12
+        # two-session participants never span two splits), falling back to
+        # ProlificID for synthetic test frames.
+        group_col = "HumanID" if "HumanID" in df.columns else "ProlificID"
+        participant_ids = df[group_col].to_numpy()
         train_idx, valid_idx, test_idx = self._participant_grouped_indices(
             participant_ids, seed=self.split_seed
         )

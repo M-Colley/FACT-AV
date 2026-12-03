@@ -231,13 +231,35 @@ class DataProcessor:
         if dropped_rows > 0:
             logger.info("Dropped %d rows containing missing required fields.", dropped_rows)
 
-        # The grouping column is needed for a leakage-free participant split.
-        if self.config.group_column in df.columns:
-            df = df.dropna(subset=[self.config.group_column])
+        # Group by HumanID when present (preventing two-session participants from
+        # spanning train/test), falling back to ProlificID otherwise.
+        effective_group = (
+            "HumanID"
+            if "HumanID" in df.columns
+            else self.config.group_column
+            if self.config.group_column in df.columns
+            else None
+        )
+        if effective_group is not None:
+            df = df.dropna(subset=[effective_group])
+            self.config.group_column = effective_group
         else:
             logger.warning(
                 "Group column %r not found; falling back to a random (non-grouped) split.",
                 self.config.group_column,
+            )
+
+        if "INTRODUCTION" in df.columns:
+            df["INTRODUCTION"] = df["INTRODUCTION"].replace({"ambigious": "ambiguous"})
+        if "SCENARIO" in df.columns:
+            df["SCENARIO"] = df["SCENARIO"].replace(
+                {
+                    "Highway": "3Spurig",
+                    "City": "NeueMitte",
+                    "Walking Zone": "Spielstrasse",
+                    "Cross-country": "Ueberland",
+                    "Cross-Country": "Ueberland",
+                }
             )
 
         for column, mapping in self.get_label_mappings().items():

@@ -1,6 +1,6 @@
-# Understanding the Effects of Different Reliabilities of Automated Vehicle Functionality on the Calibration of Trust
+# Visualizing Continuous Semantic Segmentation Performance in Automated Vehicles: Modest Linear Trust Sensitivity and Large Individual Differences
 
-This repository contains the full analysis pipeline for studying how the mean Intersection over Union (mIoU) of AV perception outputs relates to human trust calibration. The code covers feature-importance analysis with multiple ML models, symbolic regression via PySR, and a multilayer perceptron (MLP) trust classifier trained on reliability, demographic, and contextual variables.
+This repository contains the complete data, R mixed-effects statistical scripts, machine-learning / tabular foundation model benchmarks (`TabPFN 10.3.0` `v2` and `v3.5`, `MLP`, `Random Forest`, `CatBoost`, `XGBoost`, `LightGBM`), and symbolic regression (`PySR`) pipelines for studying how visualized semantic segmentation quality (`mIoU`) calibrates passenger trust and related subjective outcomes across 20 neural networks and an unvisualized baseline drive.
 
 ---
 
@@ -25,6 +25,8 @@ This repository contains the full analysis pipeline for studying how the mean In
    - [Publication Figures](#9-publication-figures)
    - [Advanced Explainability](#10-advanced-explainability)
    - [Mixed-Effects Baseline](#11-mixed-effects-baseline)
+   - [Primary R Mixed-Effects and Reliability Pipeline](#12-primary-r-mixed-effects-and-reliability-pipeline)
+   - [Unified TabPFN 10.3.0, MLP, RF, and PySR Pipeline](#13-unified-tabpfn-1030-mlp-rf-and-pysr-pipeline)
 8. [Configuration Reference](#configuration-reference)
 9. [Output Artifacts](#output-artifacts)
 10. [Running Tests](#running-tests)
@@ -112,11 +114,16 @@ Regenerate the lock after changing `requirements.txt` with `python tools/make_lo
 
 ```
 .
-├── data/                          # Preprocessed Excel datasets
+├── data/                          # Unified preprocessed Excel datasets (130 sessions, N = 118 humans)
 │   ├── all_combined_prepared.xlsx
 │   ├── all_combined_prepared_removed_REI.xlsx
 │   ├── all_combined_prepared_with_demographics.xlsx
 │   └── all_combined_prepared_with_demographics_with_baseline.xlsx
+│
+├── r_analysis/                    # Primary R 4.6+ statistical & reliability scripts (Section 5.1 & Appendix B)
+│   ├── preparation.R              # Builds data/*.xlsx from raw LimeSurvey exports + correctDNC screening
+│   ├── demographics_final.R       # Summarizes N = 118 unique participants & 130 sessions from data/
+│   └── analysis_glmm_final.R      # Hierarchical LMMs, ordinal GLMMs, baseline, TOST, BF01, reliability & plots
 │
 ├── MLP/                           # Deep learning pipeline
 │   ├── __init__.py
@@ -128,6 +135,7 @@ Regenerate the lock after changing `requirements.txt` with `python tools/make_lo
 │   └── epochs/                    # Training curve snapshots (generated)
 │
 ├── results/                       # All generated figures and text outputs
+│   ├── R-GLMM/                    # Full 31-outcome LMM/GLMM tables & forest/slope plots
 │   ├── ML-Approaches/
 │   ├── PySR/
 │   │   ├── split_groups/
@@ -151,6 +159,7 @@ Regenerate the lock after changing `requirements.txt` with `python tools/make_lo
 ├── tools/
 │   └── make_lock.py               # Regenerates requirements.lock
 │
+├── ml_and_pysr_analysis.py        # Unified HumanID-grouped RF, MLP, TabPFN 10.3.0 (v2 & v3.5) & PySR pipeline
 ├── ML-approaches.py               # ML baselines and feature-importance workflows
 ├── cross_validation.py            # Repeated participant-grouped CV (headline metrics)
 ├── mixed_effects_baseline.py      # Linear mixed-effects baseline (ICC, moderation)
@@ -181,59 +190,40 @@ All datasets are Excel files with `Sheet1`. Columns vary by file:
 
 | Column | Type | Description |
 |---|---|---|
-| `ProlificID` | string / int | Participant identifier — see the note below |
-| `mIoU` | float, **0–100 scale** | Perception reliability for the shown video. Observed range `[67.87, 86.20]` across 20 distinct values |
-| `trust` | float {1.0, 1.5, …, 5.0} | Aggregated trust rating on a 1–5 scale (half-steps possible). Mean ≈ 4.02, i.e. strongly ceiling-skewed |
-| `Trust1`–`Trust5` | float | Individual trust sub-scale items |
-| `SCENARIO` | string | Driving scenario — **label set differs by file**, see below |
-| `INTRODUCTION` | string | System intro style: `ambiguous` (spelled `ambigious` in the baseline file) or `boasting` |
+| `ProlificID` | string | Session identifier (`130` complete 21-trial sessions; first session of the 12 two-session participants carries an `_a` suffix) |
+| `HumanID` | string | Unique participant identifier (`N = 118` distinct individuals; used as the primary grouping unit across all mixed-effects models and ML splits) |
+| `mIoU` | float, **0–100 scale** | Cityscapes perception reliability for the shown video (`[67.87, 86.20]` across 20 networks; `NA` on the unvisualized baseline row in `*_with_baseline.xlsx`) |
+| `trust` | float {1.0, 1.5, …, 5.0} | Two-item Trust in Automation subscale (`(Trust1 + Trust2) / 2`, Spearman-Brown $r_{\text{SB}} = .90$) |
+| `Trust1`–`Trust6` | float | Individual Trust (`Trust1`–`Trust2`) and Understandability/Predictability (`Trust3`–`Trust6`, with `Trust4` and `Trust6` reverse-scored) items |
+| `SCENARIO` | string | Driving scenario (`Highway`, `City`, `Walking Zone`, `Cross-country`) |
+| `INTRODUCTION` | string | System introduction framing (`ambiguous` or `boasting`) |
 
 > **mIoU is a percentage, not a fraction.** Values run 67.87–86.20. Anything that rescales, centers, or feeds mIoU into an exponential/power operator has to account for this — see [Configuration Reference](#configuration-reference).
 
-#### SCENARIO label sets
+#### Sample screening and participant identifiers
 
-The two label sets refer to the same four scenarios. Code that filters on scenario names must match the file it is reading.
+Across the eight `Scenario × Introduction` surveys, `134` sessions were completed; `4` sessions failed per-trial `correctDNC` attention checks (`1`, `2`, `9`, and `14` invalid trials) and are excluded uniformly across every file in `data/`. Because the eight cells were hosted as separate Prolific studies, `12` of `N = 118` unique individuals (`HumanID`) completed two distinct cells, yielding `130` complete 21-trial sessions (`ProlificID`):
 
-| Scenario | `all_combined_prepared*.xlsx` | `*_with_demographics*.xlsx` |
-|---|---|---|
-| Highway (3-lane) | `Highway` | `3Spurig` |
-| City | `City` | `NeueMitte` |
-| Walking zone | `Walking Zone` | `Spielstrasse` |
-| Cross-country | `Cross-country` | `Ueberland` |
-
-#### Participant identifiers
-
-| File | `ProlificID` contents |
-|---|---|
-| `all_combined_prepared.xlsx` | Real Prolific IDs — 130 participants |
-| `all_combined_prepared_removed_REI.xlsx` | Real Prolific IDs — 130 participants |
-| `all_combined_prepared_with_demographics.xlsx` | **Constant `1`** — no participant structure |
-| `all_combined_prepared_with_demographics_with_baseline.xlsx` | Real Prolific IDs — 134 participants |
-
-Any analysis that groups or splits by participant must use one of the three files with real IDs. `all_combined_prepared_with_demographics.xlsx` cannot support a grouped split or a per-participant partition.
+| File | Rows | Sessions (`ProlificID`) | Unique Humans (`HumanID`) | Notes |
+|---|---|---|---|---|
+| `data/all_combined_prepared.xlsx` | 2,600 | 130 | 118 | 20 segmented trials × 130 sessions (no demographics) |
+| `data/all_combined_prepared_removed_REI.xlsx` | 2,310 | 130 | 118 | Exploratory REI-filtered subset |
+| `data/all_combined_prepared_with_demographics.xlsx` | 2,600 | 130 | 118 | 20 segmented trials × 130 sessions + full demographics |
+| `data/all_combined_prepared_with_demographics_with_baseline.xlsx` | 2,730 | 130 | 118 | 2,600 segmented trials + 130 unvisualized baseline trials (`mIoU = NA`) + demographics |
 
 ### Additional columns (demographics files)
 
 | Column | Type | Description |
 |---|---|---|
-| `Age` | int | Participant age in years |
-| `Gender` | string `A1`–`A4` | F / M / non-binary / prefer not to say (only `A1`–`A3` observed) |
-| `Education` | string `A1`–`A5` | Secondary / Middle / High School / College / Vocational (only `A3`–`A5` observed) |
-| `Job` | string `A1`–`A6` | Student (school) / Student (college) / Employee / Self-employed / Jobseeker / Other (`A1` not observed) |
-| `License` | **int** | **Years** the participant has held a driving licence (range 1–42). Correlates r ≈ 0.92 with `Age` |
-| `DrivingFrequency` | string `A1`–`A6` | Daily → less than once/month |
-| `Distance` | string `A1`–`A5` | Annual kilometres driven (bands) |
+| `Age` | int | Participant age in years (`M = 40.09, SD = 13.61`, range `20–77` across `N = 118` humans) |
+| `Gender` | string `A1`–`A4` | Women (`A1`), Men (`A2`), Non-binary (`A3`), Prefer not to say (`A4`) |
+| `Education` | string `A1`–`A5` | Secondary / Middle / High School (`A3`) / College (`A4`) / Vocational (`A5`) |
+| `Job` | string `A1`–`A6` | Student (school) / Student (college) / Employee / Self-employed / Jobseeker / Other |
+| `License` | **int** | **Years** the participant has held a driving licence (`M = 20.27, SD = 14.37`). Correlates $r \approx 0.92$ with `Age` |
+| `DrivingFrequency` | string `A1`–`A6` | Daily (`A1`) → less than once/month (`A6`) |
+| `Distance` | string `A1`–`A5` | Annual kilometres driven (`<7,000 km` to `>=33,000 km`) |
 
 > `License` is a count of years, not a `Y`/`N` flag. It belongs in the numeric feature block; passing it through an ordinal/label encoder replaces years with ranks and destroys the scale.
-
-### Dataset variants
-
-| File | Notes |
-|---|---|
-| `all_combined_prepared.xlsx` | Base dataset — 2600 rows, 130 participants |
-| `all_combined_prepared_removed_REI.xlsx` | REI (Rational–Experiential Inventory) participants removed — 2310 rows |
-| `all_combined_prepared_with_demographics.xlsx` | Base + demographics, 2656 rows. **`ProlificID` is a constant** — do not use for grouped analyses |
-| `all_combined_prepared_with_demographics_with_baseline.xlsx` | Demographics + baseline trust, 2788 rows, 134 participants. The only file with both demographics and real IDs, so all grouped analyses use it |
 
 ---
 
@@ -751,7 +741,47 @@ The **point estimates are essentially unchanged** (0.0964 → 0.0961 for the Cit
 
 > **Predictor scale matters here.** mIoU is on a 0–100 scale, so `mIoU_c` spans about [−8.8, +9.6]. Against a random-intercept variance near 1.4, a random slope on that scale does not converge — statsmodels exhausts lbfgs and cg, reports a non-positive-definite Hessian, and returns SEs inflated by a uniform ~13× across *every* coefficient, which is an artifact rather than a correction. The sensitivity check therefore expresses mIoU in standard-deviation units (1 unit = 5.554 mIoU points). That is a pure reparameterisation of the fixed effects — the random-intercept p-values are identical either way — and it converges with no warnings. `random_slope_sensitivity.json` records `random_slope_trustworthy` so a non-converged fit cannot be mistaken for a result.
 
-> The script uses `data/all_combined_prepared_with_demographics_with_baseline.xlsx` because it is the only file that retains real ProlificIDs (134 participants).
+> The script uses `data/all_combined_prepared_with_demographics_with_baseline.xlsx` and groups by `HumanID` (`N = 118` unique participants).
+
+---
+
+### 12. Primary R Mixed-Effects and Reliability Pipeline
+
+Reproduces all confirmatory and exploratory mixed-effects analyses reported in Sections 5.1–5.7, Section 6.4, and Appendix B of the revised manuscript (`R 4.6+` with `lme4`, `lmerTest`, `emmeans`, `effectsize`, `performance`, `mgcv`, `BayesFactor`, `psych`):
+
+```bash
+Rscript r_analysis/demographics_final.R
+Rscript r_analysis/analysis_glmm_final.R
+```
+
+**What `r_analysis/analysis_glmm_final.R` computes:**
+- Multilevel scale reliability (`Trust` $\alpha_{\text{between}} = 0.99, \alpha_{\text{within}} = 0.84$; `Predictability` $0.87 / 0.56$; `Custom Usability Score` $0.60 / 0.50$; `Perceived Safety` $0.97 / 0.90$), variance decomposition (marginal $R^2 = 0.030$, conditional $R^2 = 0.743$), and two-session person-mean trust stability ($r = .924, p < .001$ across the `12` repeat participants).
+- Functional-form comparison across all `31` outcomes (continuous linear `mIoU_c` vs. quadratic vs. unrestricted 20-level factor via ML AIC/BIC/LRT: $\Delta\text{AIC}_{\text{fac}-\text{lin}} = +103.3$ to $+175.0$).
+- Hierarchical random-slope LMMs (`DV ~ INTRODUCTION * SCENARIO * mIoU_c + (1 + mIoU_c | HumanID) + (1 | SessionID)`) with Satterthwaite $df$, partial $\eta_p^2$ [95% CI], Benjamini-Hochberg FDR across all `31` outcomes (`27` of `31` `mIoU` slopes significant after BH correction; `trust`: $F(1, 108.4) = 21.63, p < .001, \beta = 0.092$ per SD `mIoU` [95% CI $0.053, 0.131$], full-range $\Delta = +0.30$ [95% CI $0.17, 0.43$]; participant-specific slope SD $= 0.185$), plus cumulative-logit mixed models (`mgcv::gam` `ocat`) for all `22` single-item Likert outcomes.
+- Unvisualized baseline contrasts (`trust` baseline $M = 3.80, SD = 1.22$; worst `67.87` $\Delta = +0.13, p_{\text{adj}} = .058$; best `86.20` $\Delta = +0.40, p_{\text{adj}} < .001$; `CUS` baseline $M = 3.88$, worst `67.87` $\Delta = -0.44, p_{\text{adj}} < .001$), `TOST` equivalence tests (`+-0.29` scale points, $t(44.8) = -2.24, p_{\text{TOST}} = .015$) and Bayes factors (`BF01 = 4.96` for Introduction; `BF01 = 1.99` for Scenario), `City - Highway` slope contrasts (`emtrends`), and the single-session `N = 118` sensitivity check ($F(1, 110.0) = 20.31, p < .001, \beta = 0.090$).
+
+**Outputs** → `results/R-GLMM/`
+- `results/R-GLMM/glmm_final_results.xlsx` — multi-sheet workbook with all 31-outcome ANOVA, slope, functional-form, ordinal GLMM, baseline, post-hoc Scenario, and slope-contrast tables.
+- `results/R-GLMM/glmm_trust_slope.pdf` — population marginal trust slope with 130 session trajectories and unvisualized baseline reference.
+- `results/R-GLMM/glmm_forest_mIoU.pdf` — standardized `mIoU` slope forest plot across all 31 outcomes.
+
+---
+
+### 13. Unified TabPFN 10.3.0, MLP, RF, and PySR Pipeline
+
+Reproduces Section 5.8 and Appendix C on the unified `2,600`-row dataset (`data/all_combined_prepared_with_demographics.xlsx`) with strict `HumanID`-grouped train/validation/test splits (`N = 118` unique participants):
+
+```bash
+python ml_and_pysr_analysis.py --reuse-cached-pysr
+python ml_and_pysr_analysis.py   # also re-runs deterministic serial PySR in an isolated child process
+```
+
+**Summary across `HumanID`-grouped benchmarks (`results/ML-Approaches/ml_pysr_results.json`):**
+- **Random Forest Regressor:** held-out $R^2 = -0.5446$ (`MAE = 0.8449`), 5-fold `GroupKFold` $R^2 = -0.2263$; permutation importance on unseen participants ranks `mIoU` #2 of 31 features (`+0.0091 +/- 0.0068` MAE).
+- **TabPFN 10.3.0 (`v2`, Apache-2.0):** held-out $R^2 = -0.1091$ (`MAE = 0.6963`), 5-fold `GroupKFold` $R^2 = -0.0265$; 5-split classification accuracy `39.4%` (beats majority class in `2/5` splits).
+- **TabPFN 10.3.0 (`v3.5`, newest local weights):** held-out $R^2 = -0.0126$ (`MAE = 0.6629`), 5-fold `GroupKFold` $R^2 = +0.0216$ (`MAE = 0.7686`); 5-split classification accuracy `32.8%` (beats majority class in `1/5` splits).
+- **Regularized MLP (`31 -> 64 -> 32 -> 5`, 4,293 parameters):** 5-split mean accuracy `29.9%` vs. `40.1%` training-majority baseline (beats majority class in `2/5` splits).
+- **Deterministic Symbolic Regression (`PySR 2.7.3`):** full `2,600`-row sample $R^2 = 0.0074$ (`x0**0.3216`); exploratory variable-trust subset (`43` sessions, `860` rows; `results/PySR/pysr_equations_updated.csv`) selects linear `0.0494 * mIoU` ($R^2 = 0.0370$, OLS with intercept $R^2 = 0.0430$).
 
 ---
 

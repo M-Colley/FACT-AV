@@ -101,14 +101,26 @@ class CVConfig:
 
 def load_data(config: CVConfig) -> pd.DataFrame:
     df = pd.read_excel(config.data_path, sheet_name=config.sheet_name)
-    needed = NUM_FEATURES + CAT_FEATURES + [TARGET, GROUP_COLUMN]
+    group_col = "HumanID" if "HumanID" in df.columns else GROUP_COLUMN
+    needed = NUM_FEATURES + CAT_FEATURES + [TARGET, group_col]
     missing = sorted(set(needed) - set(df.columns))
     if missing:
         raise ValueError(f"Missing required columns in {config.data_path}: {missing}")
     df = df.dropna(subset=needed).copy()
+    df["INTRODUCTION"] = df["INTRODUCTION"].replace({"ambigious": "ambiguous"})
+    df["SCENARIO"] = df["SCENARIO"].replace(
+        {
+            "Highway": "3Spurig",
+            "City": "NeueMitte",
+            "Walking Zone": "Spielstrasse",
+            "Cross-country": "Ueberland",
+            "Cross-Country": "Ueberland",
+        }
+    )
     for column in CAT_FEATURES:
         df[column] = df[column].astype(str)
     df[TARGET] = pd.to_numeric(df[TARGET], errors="raise")
+    df[GROUP_COLUMN] = df[group_col].astype(str)
     logger.info("Loaded %d rows from %d participants.", len(df), df[GROUP_COLUMN].nunique())
     return df
 

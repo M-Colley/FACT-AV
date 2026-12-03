@@ -78,6 +78,7 @@ def test_readme_referenced_path_exists(relative_path):
 @pytest.mark.parametrize(
     "script",
     [
+        "ml_and_pysr_analysis.py",
         "ML-approaches.py",
         "cross_validation.py",
         "mixed_effects_baseline.py",
@@ -95,6 +96,9 @@ def test_readme_referenced_path_exists(relative_path):
         "MLP/dataset.py",
         "MLP/network.py",
         "MLP/metrics.py",
+        "r_analysis/preparation.R",
+        "r_analysis/demographics_final.R",
+        "r_analysis/analysis_glmm_final.R",
         "run_all.py",
     ],
 )

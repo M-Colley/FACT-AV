@@ -5,7 +5,6 @@ description = "Analysis pipeline for the effect of AV perception reliability (mI
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-authors = [{ name = "Mark Colley" }]
 
 # Runtime dependencies live in requirements.txt / requirements.lock rather than
 # here: this repository is an analysis pipeline run from a checkout, not a

@@ -82,13 +82,27 @@ CAT_FEATURES: tuple[str, ...] = (
 
 def load_data(config: ExplainConfig) -> pd.DataFrame:
     df = pd.read_excel(config.data_path, sheet_name=config.sheet_name)
-    needed = list(NUM_FEATURES) + list(CAT_FEATURES) + ["trust", "ProlificID"]
+    group_col = "HumanID" if "HumanID" in df.columns else "ProlificID"
+    needed = list(NUM_FEATURES) + list(CAT_FEATURES) + ["trust", group_col]
     df = df.dropna(subset=needed).copy()
     df["INTRODUCTION"] = df["INTRODUCTION"].astype(str).str.lower().map(INTRODUCTION_NORMALIZER)
-    df["SCENARIO"] = df["SCENARIO"].astype(str)
+    df["SCENARIO"] = (
+        df["SCENARIO"]
+        .astype(str)
+        .replace(
+            {
+                "Highway": "3Spurig",
+                "City": "NeueMitte",
+                "Walking Zone": "Spielstrasse",
+                "Cross-country": "Ueberland",
+                "Cross-Country": "Ueberland",
+            }
+        )
+    )
     for c in CAT_FEATURES:
         df[c] = df[c].astype(str)
     df["trust"] = pd.to_numeric(df["trust"], errors="raise")
+    df["ProlificID"] = df[group_col].astype(str)
     return df
 
 
@@ -98,7 +112,7 @@ def split_data(
     """Participant-grouped split (no leakage across train/test)."""
     X = df[list(NUM_FEATURES) + list(CAT_FEATURES)].copy()
     y = df["trust"].copy()
-    groups = df["ProlificID"]
+    groups = df["HumanID"] if "HumanID" in df.columns else df["ProlificID"]
     splitter = GroupShuffleSplit(
         n_splits=1, test_size=config.test_size, random_state=config.random_state
     )
