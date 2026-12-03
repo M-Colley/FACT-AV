@@ -2,6 +2,15 @@
 
 This repository contains the complete data, R mixed-effects statistical scripts, machine-learning / tabular foundation model benchmarks (`TabPFN 10.3.0` `v2` and `v3.5`, `MLP`, `Random Forest`, `CatBoost`, `XGBoost`, `LightGBM`), and symbolic regression (`PySR`) pipelines for studying how visualized semantic segmentation quality (`mIoU`) calibrates passenger trust and related subjective outcomes across 20 neural networks and an unvisualized baseline drive.
 
+## Driving Stimulus Video Archive
+
+Because the full-resolution `1920x1080` (`30 fps`) driving videos total `4.5 GiB`, binary stimulus archives are hosted externally and linked below via direct anonymous file-download streams:
+
+| Archive | Size | MD5 Checksum | Contents | Direct Download |
+|---|---|---|---|---|
+| `Baseline.zip` | `491.3 MiB` | `561e58764d9a8118ea36125112b765c0` | Unvisualized ego-perspective baseline drives across all four German road environments (`City.mp4`, `WalkingZone.mp4`, `CrossCountry.mp4`, `Highway.mp4`) | [Download `Baseline.zip`](https://zenodo.org/records/24790831/files/Baseline.zip?download=1&preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjA2ZDJjZjdkLTFhM2ItNDM4ZC1iN2RjLWZlNWEyZTcxZTEzOSIsImRhdGEiOnt9LCJyYW5kb20iOiIxMDYyMzM0NTRkODkzNmE1MDM0M2JkNmRkYTBkOTYzYyJ9.VEVqjSI1K0cGhPmdnEEF_3iBkK8HWo08S0pLnjgoSYuCmkRVudBE15AhroleAqXy9-oYJ_wo0YAtOj7DK7t-9g) |
+| `Segmented.zip` | `3.99 GiB` | `2021356b876950678d8ee8520066cca4` | Pretrained semantic segmentation overlay videos (`1920x1080`, `30 fps`, Cityscapes color palette) across neural network checkpoints spanning the `mIoU` spectrum | [Download `Segmented.zip`](https://zenodo.org/records/24790831/files/Segmented.zip?download=1&preview=1&token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6IjA2ZDJjZjdkLTFhM2ItNDM4ZC1iN2RjLWZlNWEyZTcxZTEzOSIsImRhdGEiOnt9LCJyYW5kb20iOiIxMDYyMzM0NTRkODkzNmE1MDM0M2JkNmRkYTBkOTYzYyJ9.VEVqjSI1K0cGhPmdnEEF_3iBkK8HWo08S0pLnjgoSYuCmkRVudBE15AhroleAqXy9-oYJ_wo0YAtOj7DK7t-9g) |
+
 ---
 
 ## Table of Contents
