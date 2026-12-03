@@ -57,9 +57,12 @@ import argparse
 import logging
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import sympy
-from pysr import PySRRegressor
+
+if TYPE_CHECKING:
+    from pysr import PySRRegressor
 
 logger = logging.getLogger(__name__)
 
@@ -118,6 +121,8 @@ def create_model(
     """
     if deterministic and parallelism not in (None, "serial"):
         raise ValueError('deterministic=True requires parallelism="serial"')
+
+    from pysr import PySRRegressor
 
     return PySRRegressor(
         niterations=niterations,

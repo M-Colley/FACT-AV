@@ -66,7 +66,7 @@ This matters for the analysis: mIoU is the only factor that varies *within* a pa
 
 | Requirement | Minimum |
 |---|---|
-| Python | 3.11+ (CI runs the suite on 3.11, 3.12, 3.13 and 3.14) |
+| Python | 3.12+ (CI runs the suite on 3.12, 3.13 and 3.14) |
 | RAM | 8 GB (16 GB recommended for TabPFN) |
 | Disk | ~2 GB for all dependencies |
 | GPU | Optional; CUDA-enabled GPU speeds up MLP training and some models |
@@ -945,7 +945,7 @@ output would look wrong*. `test_splits.py` is the guard for that, and it is the
 single most important file in the suite.
 
 **CI.** Four jobs: `lint` (ruff check + format), `pytest` (the suite on Python
-3.11–3.14), `pysr-api` (the Julia-backed guard tests, with the Julia depot cached
+3.12–3.14), `pysr-api` (the Julia-backed guard tests, with the Julia depot cached
 on the pysr pin), and `lockfile` (installs `requirements.lock` exactly and runs
 the suite, so a lock that no longer resolves is caught). Dependencies are
 installed without `--upgrade`, so CI cannot silently start or stop passing due to

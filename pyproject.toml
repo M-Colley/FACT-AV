@@ -3,7 +3,7 @@ name = "fact-av"
 version = "1.0.0"
 description = "Analysis pipeline for the effect of AV perception reliability (mIoU) on trust calibration"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { file = "LICENSE" }
 
 # Runtime dependencies live in requirements.txt / requirements.lock rather than

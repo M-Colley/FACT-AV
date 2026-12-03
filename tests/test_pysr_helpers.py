@@ -9,12 +9,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
-# Skip the whole module if PySR/Julia cannot be imported.
-pytest.importorskip("pysr", reason="PySR / Julia not available in this environment")
 
 from main_group_pysr_trust_calibration_more_predictors import (  # noqa: E402
     build_feature_matrix,
