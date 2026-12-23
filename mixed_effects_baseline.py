@@ -71,7 +71,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 @dataclass
 class MixedEffectsConfig:
-    # Use the file that has BOTH demographics AND real ProlificIDs.
+    # Use the file that has BOTH demographics AND participant IDs.
     data_path: Path = Path("data") / "all_combined_prepared_with_demographics_with_baseline.xlsx"
     results_path: Path = Path("results") / "publication" / "mixed_effects"
     sheet_name: str = "Sheet1"
@@ -469,7 +469,7 @@ def main() -> None:
     if df["ProlificID"].nunique() < 5:
         logger.error(
             "Dataset has only %d unique participants -- LME is not meaningful. "
-            "Make sure the data file with real ProlificIDs is being used.",
+            "Make sure the data file with participant IDs is being used.",
             df["ProlificID"].nunique(),
         )
         raise SystemExit(1)

@@ -9,7 +9,7 @@
 ##  baselines) from 118 unique Prolific participants (HumanID; 12 individuals
 ##  completed a second Scenario x Introduction cell):
 ##    * Scale reliability (Spearman-Brown r_SB & Cronbach's alpha), ICC, and
-##      two-session test-retest correlation (r = .64 across n = 12 repeats),
+##      two-session test-retest correlation (r = .924 across n = 12 repeats),
 ##    * Primary LMM: DV ~ INTRODUCTION * SCENARIO * mIoU_c +
 ##                        (1 + mIoU_c | HumanID) + (1 | SessionID)
 ##      (stepping down cleanly when variance components hit the zero boundary,
@@ -27,7 +27,6 @@ suppressPackageStartupMessages({
   library(effectsize); library(performance); library(mgcv)
   library(BayesFactor); library(psych); library(ggplot2)
 })
-`%!in%` <- function(x, table) !(x %in% table)
 
 repo_root <- if (dir.exists("data")) {
   "."
@@ -50,13 +49,12 @@ main_df$SCENARIO[main_df$SCENARIO == "NeueMitte"]    <- "City"
 main_df$SCENARIO[main_df$SCENARIO == "Spielstrasse"] <- "Walking Zone"
 main_df$SCENARIO[main_df$SCENARIO == "Ueberland"]    <- "Cross-country"
 
-incomplete_ids <- c("5edabe1c28a45e161cd15325", "5c8f9fa8dfbf30001697845d",
-                    "63f79194eb27c9dc523185bd", "5e9c8deb90dd470441c7f98e")
-
 if (!("HumanID" %in% names(main_df))) {
   main_df$HumanID <- sub("_a$", "", as.character(main_df$ProlificID))
 }
-main_df <- subset(main_df, as.character(HumanID) %!in% incomplete_ids)
+## preparation.R removes the 4 sessions with failed attention checks, so every
+## remaining session has all 20 segmented trials.
+stopifnot(all(table(main_df$ProlificID) == 20))
 main_df$SessionID    <- factor(main_df$ProlificID)
 main_df$HumanID      <- factor(main_df$HumanID)
 main_df$INTRODUCTION <- factor(main_df$INTRODUCTION)

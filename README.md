@@ -81,7 +81,7 @@ This matters for the analysis: mIoU is the only factor that varies *within* a pa
 | GPU | Optional; CUDA-enabled GPU speeds up MLP training and some models |
 | OS | Windows, macOS, or Linux |
 
-> **PySR dependency on Julia:** PySR uses Julia under the hood for symbolic regression. On the first run, PySR will automatically download and install a bundled Julia runtime — no manual Julia installation is needed. This repository pins **PySR 2.2.0** (SymbolicRegression.jl 2.2.0); `tests/test_pysr_api_compat.py` guards the parts of the PySR API the pipelines depend on.
+> **PySR dependency on Julia:** PySR uses Julia under the hood for symbolic regression. On the first run, PySR will automatically download and install a bundled Julia runtime — no manual Julia installation is needed. This repository pins **PySR 2.7.3**; `tests/test_pysr_api_compat.py` guards the parts of the PySR API the pipelines depend on.
 
 ---
 
@@ -110,7 +110,7 @@ pip install -r requirements-dev.txt
 
 | File | Contents | Use it when |
 |---|---|---|
-| `requirements.lock` | The exact transitive closure (90 pinned packages) the committed results were produced with | Reproducing the numbers in this README |
+| `requirements.lock` | The versions reported in the paper and their exact transitive closure (95 pinned packages) | Reproducing the numbers in the paper |
 | `requirements.txt` | Supported version ranges for the ~22 direct dependencies | Developing, or deliberately testing a newer stack |
 
 Regenerate the lock after changing `requirements.txt` with `python tools/make_lock.py`; CI installs from the lock in a separate job so a lock that no longer resolves is caught.
@@ -154,7 +154,7 @@ Regenerate the lock after changing `requirements.txt` with `python tools/make_lo
 │   └── MLP/
 │
 ├── tests/                         # Automated test suite
-│   ├── test_data_integrity.py
+│   ├── test_data_integrity.py     # Complete sessions, neutral participant IDs
 │   ├── test_ml_approaches.py
 │   ├── test_mlp_encoding.py
 │   ├── test_mlp_label_modes.py
@@ -162,6 +162,7 @@ Regenerate the lock after changing `requirements.txt` with `python tools/make_lo
 │   ├── test_mlp_network.py        # CORAL ordinal head semantics
 │   ├── test_pysr_api_compat.py    # Guards the PySR 2.0 API surface
 │   ├── test_pysr_helpers.py
+│   ├── test_rf_importance.py      # Random Forest reproduces the published scores
 │   ├── test_repo_assets.py        # README paths resolve; results JSON parses
 │   └── test_splits.py             # No participant on both sides of any split
 │
@@ -169,6 +170,7 @@ Regenerate the lock after changing `requirements.txt` with `python tools/make_lo
 │   └── make_lock.py               # Regenerates requirements.lock
 │
 ├── ml_and_pysr_analysis.py        # Unified HumanID-grouped RF, MLP, TabPFN 10.3.0 (v2 & v3.5) & PySR pipeline
+├── rf_importance.py               # Random Forest feature importance (Figure 6)
 ├── ML-approaches.py               # ML baselines and feature-importance workflows
 ├── cross_validation.py            # Repeated participant-grouped CV (headline metrics)
 ├── mixed_effects_baseline.py      # Linear mixed-effects baseline (ICC, moderation)
@@ -199,8 +201,8 @@ All datasets are Excel files with `Sheet1`. Columns vary by file:
 
 | Column | Type | Description |
 |---|---|---|
-| `ProlificID` | string | Session identifier (`130` complete 21-trial sessions; first session of the 12 two-session participants carries an `_a` suffix) |
-| `HumanID` | string | Unique participant identifier (`N = 118` distinct individuals; used as the primary grouping unit across all mixed-effects models and ML splits) |
+| `ProlificID` | string | Neutral session identifier (`130` complete 21-trial sessions; equals `HumanID`, and the first session of the 12 two-session participants carries an `_a` suffix). The column name is historical |
+| `HumanID` | string | Neutral participant identifier, `participant_001` to `participant_118` (`N = 118` distinct individuals; used as the primary grouping unit across all mixed-effects models and ML splits) |
 | `mIoU` | float, **0–100 scale** | Cityscapes perception reliability for the shown video (`[67.87, 86.20]` across 20 networks; `NA` on the unvisualized baseline row in `*_with_baseline.xlsx`) |
 | `trust` | float {1.0, 1.5, …, 5.0} | Two-item Trust in Automation subscale (`(Trust1 + Trust2) / 2`, Spearman-Brown $r_{\text{SB}} = .90$) |
 | `Trust1`–`Trust6` | float | Individual Trust (`Trust1`–`Trust2`) and Understandability/Predictability (`Trust3`–`Trust6`, with `Trust4` and `Trust6` reverse-scored) items |
@@ -210,6 +212,8 @@ All datasets are Excel files with `Sheet1`. Columns vary by file:
 > **mIoU is a percentage, not a fraction.** Values run 67.87–86.20. Anything that rescales, centers, or feeds mIoU into an exponential/power operator has to account for this — see [Configuration Reference](#configuration-reference).
 
 #### Sample screening and participant identifiers
+
+The data files contain no Prolific IDs. `r_analysis/preparation.R` replaces them with neutral identifiers in the sort order of the original IDs. The participant-grouped splits depend on this order, so all reported numbers stay the same. `tests/test_data_integrity.py` fails if a Prolific ID enters the repository.
 
 Across the eight `Scenario × Introduction` surveys, `134` sessions were completed; `4` sessions failed per-trial `correctDNC` attention checks (`1`, `2`, `9`, and `14` invalid trials) and are excluded uniformly across every file in `data/`. Because the eight cells were hosted as separate Prolific studies, `12` of `N = 118` unique individuals (`HumanID`) completed two distinct cells, yielding `130` complete 21-trial sessions (`ProlificID`):
 
@@ -242,9 +246,11 @@ Every stochastic step in this repository is seeded, and every generated artifact
 records the seed it came from. Three things are worth knowing before you try to
 regenerate a number.
 
-**1. The environment is pinned.** `requirements.lock` holds the exact transitive
-closure the committed results were produced with. `requirements.txt` holds
-supported ranges and will drift.
+**1. The environment is pinned.** `requirements.lock` holds the versions reported
+in the paper (scikit-learn 1.9.1, PyTorch 2.15.0, TabPFN 10.3.0, PySR 2.7.3) and
+their exact transitive closure. The equation files `results/PySR/**/model_info_*.txt`
+were fitted earlier with PySR 2.2.0, as their `PROVENANCE` blocks state.
+`requirements.txt` holds supported ranges and will drift.
 
 **2. PySR needs `--deterministic`, not just `--seed`.** PySR's search is
 stochastic *and* multithreaded, so a seed alone does not determine the result.
@@ -277,7 +283,7 @@ The equation files committed under `results/PySR/` are the output of that
 deterministic re-run under pysr 2.2.0 (`python run_all.py pysr --seed 0
 --deterministic`), so each one carries a `PROVENANCE` header reading
 `deterministic: True` / `parallelism: serial` / `reproducible: yes` and can be
-regenerated with the same command. Expect hours of runtime: `--deterministic`
+regenerated with the same command after `pip install pysr==2.2.0`. Expect hours of runtime: `--deterministic`
 forces serial search.
 
 **3. The MLP is fully seeded.** `--seed` fixes weight initialisation, dropout
@@ -393,8 +399,6 @@ fact-av.tabpfn_fit          (untracked; regenerate by running the script)
 > CatBoost is constructed with `allow_writing_files=False` so it no longer drops a
 > `catboost_info/` scratch directory into the working tree on every fit.
 
-![Random Forest Feature Importance](results/ML-Approaches/feature_importance_random_classifier.png)
-
 ---
 
 ### 2. Symbolic Regression — Basic
@@ -475,6 +479,8 @@ python main_personalized_pysr_trust_calibration.py
 
 - `model_info_<ProlificID>_<dataset>.txt` — SymPy expression + LaTeX table
 - `relationship_pysr_<ProlificID>_<dataset>.png` — scatter + fitted curve
+
+Figure 8 of the paper shows the sessions `participant_007` (a), `participant_110` (b), `participant_080` (c), `participant_052_a` (d), `participant_005` (e) and `participant_008` (f).
 
 > The `.txt` filename now carries the dataset stem, as the `.png` already did. Without it the second dataset's equations overwrote the first's, leaving the two artifacts describing different fits.
 
@@ -785,6 +791,10 @@ python ml_and_pysr_analysis.py --reuse-cached-pysr
 python ml_and_pysr_analysis.py   # also re-runs deterministic serial PySR in an isolated child process
 ```
 
+`python rf_importance.py` redraws only the Random Forest importance (Figure 6 of the paper) in a few seconds, without PyTorch, TabPFN or Julia:
+
+![Random Forest feature importance on held-out participants](results/ML-Approaches/rf_feature_importance.png)
+
 **Summary across `HumanID`-grouped benchmarks (`results/ML-Approaches/ml_pysr_results.json`):**
 - **Random Forest Regressor:** held-out $R^2 = -0.5446$ (`MAE = 0.8449`), 5-fold `GroupKFold` $R^2 = -0.2263$; permutation importance on unseen participants ranks `mIoU` #2 of 31 features (`+0.0091 +/- 0.0068` MAE).
 - **TabPFN 10.3.0 (`v2`, Apache-2.0):** held-out $R^2 = -0.1091$ (`MAE = 0.6963`), 5-fold `GroupKFold` $R^2 = -0.0265$; 5-split classification accuracy `39.4%` (beats majority class in `2/5` splits).
@@ -836,7 +846,7 @@ python main_pysr_trust_calibration.py --seed 0 --deterministic
 
 `--deterministic` forces `parallelism="serial"`, which is considerably slower — use it for a final run, not for exploration. Running without it logs a warning, and `write_model_info` stamps a `PROVENANCE` header into every `model_info_*.txt` recording the PySR version, seed, parallelism and whether the equation is reproducible at all.
 
-**PySR 2.x.** This repo pins **`pysr==2.2.0`** in `requirements.lock`, and the committed equations were produced with it. Every keyword in `pysr_config.py` is accepted by 1.5.10, 2.0.0-alpha.11, 2.0.0b2 and 2.2.0 alike. Two defaults moved across the 1.x → 2.x boundary:
+**PySR 2.x.** This repo pins **`pysr==2.7.3`** in `requirements.lock`. The committed `model_info_*.txt` equations were fitted with 2.2.0. Every keyword in `pysr_config.py` is accepted by 1.5.10, 2.0.0-alpha.11, 2.0.0b2, 2.2.0 and 2.7.3 alike. Two defaults moved across the 1.x → 2.x boundary:
 
 | Parameter | 1.5.10 | 2.0.x |
 |---|---|---|
@@ -1159,7 +1169,7 @@ random-intercept model captures directly.
 | Classical ML | `scikit-learn` |
 | Gradient boosting | `xgboost`, `lightgbm`, `catboost` |
 | Foundational model | `tabpfn` |
-| Symbolic regression | `pysr` (pinned to `2.2.0`) |
+| Symbolic regression | `pysr` (pinned to `2.7.3`) |
 | Mixed-effects models | `statsmodels`, `scipy` |
 | Explainability | `shap`, `dice-ml` |
 | Deep learning | `torch`, `torchmetrics`, `tqdm` |

@@ -13,6 +13,7 @@
 ##    (correctDNC == "N" on 1, 2, 9, and 14 trials) = 130 complete 21-trial
 ##    sessions from 118 unique Prolific participants (HumanID; 12 individuals
 ##    completed two separate survey cells, distinguished in ProlificID via "_a").
+##    HumanID and ProlificID hold neutral IDs (participant_001 ...).
 ###############################################################################
 
 suppressPackageStartupMessages({
@@ -90,20 +91,25 @@ main_df <- main_df %>%
   ) %>%
   ungroup()
 
-# Exclude the 4 sessions with trial-level correctDNC attention failures (7, 12, 19, 20 of 21 trials valid)
-incomplete_ids <- c(
-  "5edabe1c28a45e161cd15325",   #  7 of 21 trials valid (14 correctDNC failures)
-  "5c8f9fa8dfbf30001697845d",   # 12 of 21 trials valid ( 9 correctDNC failures)
-  "5e9c8deb90dd470441c7f98e",   # 19 of 21 trials valid ( 2 correctDNC failures)
-  "63f79194eb27c9dc523185bd"    # 20 of 21 trials valid ( 1 correctDNC failure)
-)
-
+# Exclude the 4 sessions with trial-level correctDNC attention failures
+# (7, 12, 19 and 20 of 21 trials valid).
 main_df <- main_df %>%
-  filter(!(HumanID %in% incomplete_ids)) %>%
+  group_by(ProlificID) %>%
+  filter(n() == 21) %>%
+  ungroup()
+
+# Replace the Prolific IDs with neutral IDs before anything is written. The sort
+# order is kept (radix = C locale), because the participant-grouped splits in the
+# Python scripts depend on it.
+original_ids <- sort(unique(main_df$HumanID), method = "radix")
+main_df <- main_df %>%
   mutate(
-    ProlificID = as.factor(ProlificID),
-    HumanID    = as.factor(HumanID)
-  )
+    session_suffix = ifelse(endsWith(ProlificID, "_a"), "_a", ""),
+    HumanID        = sprintf("participant_%03d", match(HumanID, original_ids)),
+    ProlificID     = as.factor(paste0(HumanID, session_suffix)),
+    HumanID        = as.factor(HumanID)
+  ) %>%
+  select(-session_suffix)
 
 stopifnot(
   nrow(main_df) == 2730,

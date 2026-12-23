@@ -51,7 +51,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 class FigureConfig:
     """Paths and modeling settings for publication figures."""
 
-    # Baseline file has BOTH demographics AND real ProlificIDs (134 participants),
+    # Baseline file has BOTH demographics AND participant IDs (134 participants),
     # which the demographics-only file lacks.
     data_path: Path = Path("data") / "all_combined_prepared_with_demographics_with_baseline.xlsx"
     results_path: Path = Path("results") / "publication"

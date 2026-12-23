@@ -14,6 +14,11 @@ license = { file = "LICENSE" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# pytest's faulthandler plugin restores the default SIGSEGV handler when it ends.
+# Julia needs its own handler for multithreaded garbage collection until the
+# process exits. Without it, a run can end with exit code 139 although every
+# test has passed.
+addopts = "-p no:faulthandler"
 # Replaces the separate pytest.ini so there is one configuration file, not two.
 markers = [
     "slow: tests that import Julia via PySR (minutes on a cold cache)",

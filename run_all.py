@@ -90,6 +90,11 @@ STAGES: dict[str, list[Stage]] = {
     ],
     "figures": [
         Stage(
+            "rf-importance",
+            "Random Forest importance on held-out participants (Figure 6)",
+            REPO_ROOT / "rf_importance.py",
+        ),
+        Stage(
             "publication-figures",
             "Forest plot, importance heatmap, mIoU-trust panel, PDP/ICE",
             REPO_ROOT / "publication_figures.py",

@@ -79,6 +79,7 @@ def test_readme_referenced_path_exists(relative_path):
     "script",
     [
         "ml_and_pysr_analysis.py",
+        "rf_importance.py",
         "ML-approaches.py",
         "cross_validation.py",
         "mixed_effects_baseline.py",

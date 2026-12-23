@@ -102,7 +102,7 @@ warnings.filterwarnings("ignore", category=UserWarning, module="xgboost")
 class Config:
     """Configuration class for the ML analysis."""
 
-    # Use the file with real ProlificIDs so train/test can be split by
+    # Use the file with participant IDs so train/test can be split by
     # participant (the demographics-only file has a single placeholder ID).
     data_path: Path = Path("data") / "all_combined_prepared_with_demographics_with_baseline.xlsx"
     results_path: Path = Path("results") / "ML-Approaches"
