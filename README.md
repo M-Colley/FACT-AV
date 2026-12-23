@@ -213,7 +213,7 @@ All datasets are Excel files with `Sheet1`. Columns vary by file:
 
 #### Sample screening and participant identifiers
 
-The repository contains no Prolific IDs. `r_analysis/preparation.R` replaces them with neutral identifiers in the sort order of the original IDs. The participant-grouped splits depend on this order, so all reported numbers stay the same. `tests/test_data_integrity.py` fails if a Prolific ID enters the repository.
+The data files contain no Prolific IDs. `r_analysis/preparation.R` replaces them with neutral identifiers in the sort order of the original IDs. The participant-grouped splits depend on this order, so all reported numbers stay the same. `tests/test_data_integrity.py` fails if a Prolific ID enters the repository.
 
 Across the eight `Scenario × Introduction` surveys, `134` sessions were completed; `4` sessions failed per-trial `correctDNC` attention checks (`1`, `2`, `9`, and `14` invalid trials) and are excluded uniformly across every file in `data/`. Because the eight cells were hosted as separate Prolific studies, `12` of `N = 118` unique individuals (`HumanID`) completed two distinct cells, yielding `130` complete 21-trial sessions (`ProlificID`):
 
