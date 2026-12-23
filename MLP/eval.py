@@ -49,7 +49,7 @@ results_folder.mkdir(parents=True, exist_ok=True)  # Ensure the folder exists
 data_folder = Path(__file__).parent.parent / "data"
 
 # Construct the full file path. Mirror train.py: the *_with_baseline file is
-# the one with real ProlificIDs needed for the participant-grouped split.
+# the one with participant IDs needed for the participant-grouped split.
 data_file = data_folder / "all_combined_prepared_with_demographics_with_baseline.xlsx"
 
 

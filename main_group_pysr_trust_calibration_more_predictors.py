@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 results_path_more_predictors = Path("results") / "PySR" / "more_predictors"
 results_path_more_predictors.mkdir(parents=True, exist_ok=True)
 
-# Use the file that has BOTH demographics AND real ProlificIDs.
+# Use the file that has BOTH demographics AND participant IDs.
 # ``all_combined_prepared_with_demographics.xlsx`` stores ProlificID as the
 # constant 1 for all 2656 rows, so every (ProlificID, INTRODUCTION, SCENARIO)
 # cell qualified as an "equal group", ``other_rows_df`` came out empty, and
