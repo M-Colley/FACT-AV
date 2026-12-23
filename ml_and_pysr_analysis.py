@@ -158,7 +158,6 @@ def main() -> None:
     import matplotlib
 
     matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
     import numpy as np
     import pandas as pd
     import sklearn
@@ -179,6 +178,8 @@ def main() -> None:
     from tabpfn import TabPFNClassifier, TabPFNRegressor
     from tabpfn.constants import ModelVersion
     from torch.utils.data import DataLoader, TensorDataset
+
+    from rf_importance import fit_random_forest, plot_rf_importance
 
     ML_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     PYSR_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -248,17 +249,7 @@ def main() -> None:
 
     # 1. Random Forest Regressor (HumanID-grouped split + 5-fold CV)
     print("\n=== 1. RANDOM FOREST REGRESSOR (HumanID-grouped) ===", flush=True)
-    gss_rf = GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=42)
-    tr_idx, te_idx = next(gss_rf.split(X_ohe, y_cont, groups=groups))
-
-    rf = RandomForestRegressor(n_estimators=500, random_state=42, n_jobs=-1)
-    rf.fit(X_ohe.iloc[tr_idx], y_cont[tr_idx])
-    rf_pred = rf.predict(X_ohe.iloc[te_idx])
-
-    rf_mae = mean_absolute_error(y_cont[te_idx], rf_pred)
-    rf_mse = mean_squared_error(y_cont[te_idx], rf_pred)
-    rf_rmse = float(np.sqrt(rf_mse))
-    rf_r2 = r2_score(y_cont[te_idx], rf_pred)
+    rf, tr_idx, te_idx, rf_scores = fit_random_forest(X_ohe, y_cont, groups)
 
     imps = pd.Series(rf.feature_importances_, index=X_ohe.columns).sort_values(ascending=False)
     factor_imps = {
@@ -294,51 +285,13 @@ def main() -> None:
         rf_cv_r2.append(r2_score(y_cont[f_te], p_cv))
         rf_cv_mae.append(mean_absolute_error(y_cont[f_te], p_cv))
 
-    fig, ax = plt.subplots(figsize=(12, 5.5), dpi=300)
-    imps_plot = imps.copy()
-    clean_names = [
-        c.replace("INTRODUCTION_", "Intro: ")
-        .replace("SCENARIO_", "Scenario: ")
-        .replace("DrivingFrequency_", "DriveFreq: ")
-        .replace("Education_", "Edu: ")
-        .replace("Distance_", "Dist: ")
-        .replace("Gender_", "Gender: ")
-        .replace("Job_", "Job: ")
-        for c in imps_plot.index
-    ]
-    ax.bar(range(len(imps_plot)), imps_plot.to_numpy(), color="#2B5B84", edgecolor="none")
-    ax.set_xticks(range(len(imps_plot)))
-    ax.set_xticklabels(clean_names, rotation=55, ha="right", fontsize=8.5)
-    ax.set_ylabel("Mean Decrease in Impurity (Importance)", fontsize=11)
-    ax.set_ylim(0, max(0.27, float(imps_plot.max()) * 1.15))
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    box_txt = (
-        f"Held-out Participants Fit (HumanID split)\n"
-        f"MAE  = {rf_mae:.4f}\n"
-        f"MSE  = {rf_mse:.4f}\n"
-        f"RMSE = {rf_rmse:.4f}\n"
-        f"R²   = {rf_r2:.4f} (does not beat test mean)"
-    )
-    ax.text(
-        0.98,
-        0.95,
-        box_txt,
-        transform=ax.transAxes,
-        ha="right",
-        va="top",
-        fontsize=9.5,
-        bbox={"boxstyle": "round,pad=0.5", "facecolor": "#F8F9FA", "edgecolor": "#ADB5BD"},
-    )
-    fig.tight_layout()
-    fig.savefig(ML_RESULTS_DIR / "feature_importance_random_classifier.png", dpi=300)
-    plt.close(fig)
+    plot_rf_importance(imps, rf_scores, ML_RESULTS_DIR / "rf_feature_importance")
 
     results_summary["random_forest"] = {
-        "heldout_mae": round(float(rf_mae), 4),
-        "heldout_mse": round(float(rf_mse), 4),
-        "heldout_rmse": round(float(rf_rmse), 4),
-        "heldout_r2": round(float(rf_r2), 4),
+        "heldout_mae": round(float(rf_scores["mae"]), 4),
+        "heldout_mse": round(float(rf_scores["mse"]), 4),
+        "heldout_rmse": round(float(rf_scores["rmse"]), 4),
+        "heldout_r2": round(float(rf_scores["r2"]), 4),
         "cv5_r2_mean": round(float(np.mean(rf_cv_r2)), 4),
         "cv5_r2_min": round(float(np.min(rf_cv_r2)), 4),
         "cv5_r2_max": round(float(np.max(rf_cv_r2)), 4),
