@@ -9,7 +9,7 @@
 ##  baselines) from 118 unique Prolific participants (HumanID; 12 individuals
 ##  completed a second Scenario x Introduction cell):
 ##    * Scale reliability (Spearman-Brown r_SB & Cronbach's alpha), ICC, and
-##      two-session test-retest correlation (r = .64 across n = 12 repeats),
+##      two-session test-retest correlation (r = .924 across n = 12 repeats),
 ##    * Primary LMM: DV ~ INTRODUCTION * SCENARIO * mIoU_c +
 ##                        (1 + mIoU_c | HumanID) + (1 | SessionID)
 ##      (stepping down cleanly when variance components hit the zero boundary,
