@@ -1,0 +1,40 @@
+PROVENANCE
+generated_utc: 2026-12-29T22:12:50+00:00
+pysr_version: 2.7.3
+random_state: 0
+deterministic: True
+parallelism: serial
+niterations: 500
+maxsize: 10
+precision: 64
+reproducible: yes
+SYMPY
+1.0173581851467262**x0 - sin(x0/0.06771206308976285)**3
+
+LATEX
+{1.02}^{x_{0}} - \sin^{3}{\left(\frac{x_{0}}{0.0677} \right)}
+
+LATEX TABLE
+\usepackage{breqn}
+\usepackage{booktabs}
+
+...
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Equation & Complexity & Loss & Score \\
+\midrule
+$y = 3.55$ & $1$ & $0.448$ & $0.0$ \\
+$y = {1.02}^{x_{0}}$ & $3$ & $0.317$ & $0.172$ \\
+$y = \tan{\left({1.00}^{x_{0}} \right)}$ & $4$ & $0.310$ & $0.0218$ \\
+$y = 3.82 - \sin{\left(\frac{x_{0}}{-0.0671} \right)}$ & $6$ & $0.225$ & $0.160$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = 3.76 - \tanh{\left(\sin{\left(\frac{x_{0}}{0.0673} \right)} \right)} \end{dmath*} \end{minipage} & $7$ & $0.191$ & $0.165$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = {1.02}^{x_{0}} - \sin{\left(\frac{x_{0}}{0.0677} \right)} \end{dmath*} \end{minipage} & $8$ & $0.147$ & $0.260$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = {1.02}^{x_{0}} - \sin^{3}{\left(\frac{x_{0}}{0.0677} \right)} \end{dmath*} \end{minipage} & $9$ & $0.0836$ & $0.565$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = - \sin^{3}{\left(\frac{x_{0}}{0.0677} \right)} + \tan{\left({1.00}^{x_{0}} \right)} \end{dmath*} \end{minipage} & $10$ & $0.0787$ & $0.0605$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

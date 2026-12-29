@@ -1,0 +1,41 @@
+PROVENANCE
+generated_utc: 2026-12-29T22:12:50+00:00
+pysr_version: 2.7.3
+random_state: 0
+deterministic: True
+parallelism: serial
+niterations: 500
+maxsize: 10
+precision: 64
+reproducible: yes
+SYMPY
+1.0170300201026117**x0 - sin(x0*0.9456839938183733)
+
+LATEX
+{1.02}^{x_{0}} - \sin{\left(x_{0} \cdot 0.946 \right)}
+
+LATEX TABLE
+\usepackage{breqn}
+\usepackage{booktabs}
+
+...
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Equation & Complexity & Loss & Score \\
+\midrule
+$y = 3.58$ & $1$ & $0.982$ & $0.0$ \\
+$y = {1.02}^{x_{0}}$ & $3$ & $0.675$ & $0.187$ \\
+$y = \sqrt{x_{0} - 63.0}$ & $4$ & $0.604$ & $0.112$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \left(-1\right) \left(-12.2\right) - \frac{659.}{x_{0}} \end{dmath*} \end{minipage} & $5$ & $0.586$ & $0.0291$ \\
+$y = {1.02}^{x_{0}} - \cos{\left(x_{0} \right)}$ & $6$ & $0.456$ & $0.251$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = {1.02}^{x_{0}} - \tanh{\left(\cos{\left(x_{0} \right)} \right)} \end{dmath*} \end{minipage} & $7$ & $0.429$ & $0.0614$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = {1.02}^{x_{0}} - \sin{\left(x_{0} \cdot 0.946 \right)} \end{dmath*} \end{minipage} & $8$ & $0.278$ & $0.435$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = {1.02}^{x_{0}} - \sin{\left(\sin{\left(x_{0} \cdot 0.945 \right)} \right)} \end{dmath*} \end{minipage} & $9$ & $0.271$ & $0.0229$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \frac{x_{0}}{10.1} + \cos{\left(\frac{x_{0}}{0.0792} \right)} - 4.45 \end{dmath*} \end{minipage} & $10$ & $0.186$ & $0.376$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

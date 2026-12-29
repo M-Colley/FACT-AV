@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: If you use the data or code, please cite the paper.
+title: "FACT-AV: Data, analysis code and segmentation code"
+type: software
+license: MIT
+repository-code: https://github.com/M-Colley/FACT-AV
+authors:
+  - family-names: Colley
+    given-names: Mark
+    orcid: https://orcid.org/0000-0001-5207-5029
+  - family-names: Rädler
+    given-names: Max
+    orcid: https://orcid.org/0000-0002-5413-2637
+  - family-names: Jansen
+    given-names: Pascal
+    orcid: https://orcid.org/0000-0002-9335-5462
+  - family-names: Hartwig
+    given-names: Sebastian
+    orcid: https://orcid.org/0000-0001-8642-2789
+  - family-names: Rukzio
+    given-names: Enrico
+    orcid: https://orcid.org/0000-0002-4213-2226
+preferred-citation:
+  type: conference-paper
+  title: "Visualizing Continuous Semantic Segmentation Performance in Automated Vehicles: Modest Linear Trust Sensitivity and Large Individual Differences"
+  doi: 10.1145/3856830.3875909
+  year: 2027
+  collection-title: "Proceedings of the 2027 CHI Conference on Human Factors in Computing Systems (CHI '27)"
+  conference:
+    name: "CHI Conference on Human Factors in Computing Systems"
+    city: Pittsburgh
+    region: PA
+    country: US
+  publisher:
+    name: Association for Computing Machinery
+  authors:
+    - family-names: Colley
+      given-names: Mark
+      orcid: https://orcid.org/0000-0001-5207-5029
+    - family-names: Rädler
+      given-names: Max
+      orcid: https://orcid.org/0000-0002-5413-2637
+    - family-names: Jansen
+      given-names: Pascal
+      orcid: https://orcid.org/0000-0002-9335-5462
+    - family-names: Hartwig
+      given-names: Sebastian
+      orcid: https://orcid.org/0000-0001-8642-2789
+    - family-names: Rukzio
+      given-names: Enrico
+      orcid: https://orcid.org/0000-0002-4213-2226

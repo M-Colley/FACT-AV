@@ -1,0 +1,39 @@
+PROVENANCE
+generated_utc: 2026-12-29T22:12:50+00:00
+pysr_version: 2.7.3
+random_state: 0
+deterministic: True
+parallelism: serial
+niterations: 500
+maxsize: 10
+precision: 64
+reproducible: yes
+SYMPY
+cos(x0*60.343400327322954)**2 + 3.7790130395812644
+
+LATEX
+\cos^{2}{\left(x_{0} \cdot 60.3 \right)} + 3.78
+
+LATEX TABLE
+\usepackage{breqn}
+\usepackage{booktabs}
+
+...
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Equation & Complexity & Loss & Score \\
+\midrule
+$y = 4.33$ & $1$ & $0.182$ & $0.0$ \\
+$y = \log{\left(153. - x_{0} \right)}$ & $4$ & $0.180$ & $0.00302$ \\
+$y = 4.90 + x_{0} \left(-0.00754\right)$ & $5$ & $0.180$ & $0.000637$ \\
+$y = \cos^{2}{\left(x_{0} \cdot 60.3 \right)} + 3.78$ & $6$ & $0.0690$ & $0.960$ \\
+$y = \cos^{6}{\left(x_{0} \cdot 60.3 \right)} + 4.01$ & $7$ & $0.0539$ & $0.246$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{6}{\left(\left(4.03 - x_{0}\right) 60.4 \right)} + 4.03 \end{dmath*} \end{minipage} & $9$ & $0.0503$ & $0.0351$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\cos^{8}{\left(\left(4.03 - x_{0}\right) 60.4 \right)} \right)} + 4.03 \end{dmath*} \end{minipage} & $10$ & $0.0472$ & $0.0631$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

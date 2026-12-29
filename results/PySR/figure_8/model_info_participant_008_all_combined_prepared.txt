@@ -1,0 +1,41 @@
+PROVENANCE
+generated_utc: 2026-12-29T22:12:50+00:00
+pysr_version: 2.7.3
+random_state: 0
+deterministic: True
+parallelism: serial
+niterations: 500
+maxsize: 10
+precision: 64
+reproducible: yes
+SYMPY
+cos(tan(x0*0.10546122103375954)**3) + 2.550601393126915
+
+LATEX
+\cos{\left(\tan^{3}{\left(x_{0} \cdot 0.105 \right)} \right)} + 2.55
+
+LATEX TABLE
+\usepackage{breqn}
+\usepackage{booktabs}
+
+...
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Equation & Complexity & Loss & Score \\
+\midrule
+$y = 2.75$ & $1$ & $0.963$ & $0.0$ \\
+$y = {1.01}^{x_{0}}$ & $3$ & $0.862$ & $0.0552$ \\
+$y = x_{0}^{2} \cdot 0.000465$ & $4$ & $0.843$ & $0.0222$ \\
+$y = \tan{\left(0.139 \sqrt{x_{0}} \right)}$ & $5$ & $0.830$ & $0.0160$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos{\left(x_{0} \cdot 1.43 \cdot 10^{4} \right)} + 3.05 \end{dmath*} \end{minipage} & $6$ & $0.424$ & $0.672$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos{\left(\tan{\left(x_{0} \cdot 26.8 \right)} \right)} + 2.43 \end{dmath*} \end{minipage} & $7$ & $0.351$ & $0.188$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos{\left(\tan^{3}{\left(x_{0} \cdot 0.105 \right)} \right)} + 2.55 \end{dmath*} \end{minipage} & $8$ & $0.219$ & $0.471$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\cos{\left(\tan^{3}{\left(x_{0} \cdot 0.105 \right)} \right)} \right)} + 2.46 \end{dmath*} \end{minipage} & $9$ & $0.182$ & $0.184$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \tan{\left(\cos^{3}{\left(\tan^{3}{\left(x_{0} \cdot 0.105 \right)} \right)} \right)} + 2.57 \end{dmath*} \end{minipage} & $10$ & $0.178$ & $0.0252$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}

@@ -1,0 +1,40 @@
+PROVENANCE
+generated_utc: 2026-12-29T22:12:49+00:00
+pysr_version: 2.7.3
+random_state: 0
+deterministic: True
+parallelism: serial
+niterations: 500
+maxsize: 10
+precision: 64
+reproducible: yes
+SYMPY
+x0*0.20909772396790763 + cos(tan(x0))**2 - 13.563941533587077
+
+LATEX
+x_{0} \cdot 0.209 + \cos^{2}{\left(\tan{\left(x_{0} \right)} \right)} - 13.6
+
+LATEX TABLE
+\usepackage{breqn}
+\usepackage{booktabs}
+
+...
+
+\begin{table}[h]
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Equation & Complexity & Loss & Score \\
+\midrule
+$y = 2.95$ & $1$ & $2.02$ & $0.0$ \\
+$y = \tan{\left(\log{\left(x_{0} \right)} \right)}$ & $3$ & $1.16$ & $0.276$ \\
+$y = \tan{\left(x_{0}^{0.339} \right)}$ & $4$ & $0.819$ & $0.352$ \\
+$y = x_{0} \cdot 0.200 - 12.4$ & $5$ & $0.792$ & $0.0332$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \left|{\tan{\left(x_{0}^{0.631} \right)} + 3.36}\right| \end{dmath*} \end{minipage} & $7$ & $0.696$ & $0.0652$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = \cos^{8}{\left(x_{0} \right)} + \tan{\left(x_{0}^{0.338} \right)} \end{dmath*} \end{minipage} & $8$ & $0.669$ & $0.0383$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = x_{0} \cdot 0.209 + \cos^{2}{\left(\tan{\left(x_{0} \right)} \right)} - 13.6 \end{dmath*} \end{minipage} & $9$ & $0.553$ & $0.190$ \\
+\begin{minipage}{0.8\linewidth} \vspace{-1em} \begin{dmath*} y = x_{0} \cdot 0.203 + \cos^{2}{\left(x_{0}^{1.56} \right)} - 13.2 \end{dmath*} \end{minipage} & $10$ & $0.470$ & $0.163$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
